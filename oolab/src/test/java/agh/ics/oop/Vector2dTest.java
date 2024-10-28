@@ -21,6 +21,7 @@ public class Vector2dTest {
         assertEquals(v1.hashCode(), v1.hashCode());
         assertEquals(v1.hashCode(), v2.hashCode());
 
+        assertFalse(v1.equals(new Object()));
         assertFalse(v1.equals(v1ButEvil));
         assertFalse(v1ButEvil.equals(v1));
     }
