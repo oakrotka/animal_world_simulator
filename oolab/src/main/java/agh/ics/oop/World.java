@@ -1,9 +1,6 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.MapDirection;
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.OptionsParser;
-import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.*;
 
 public class World {
     public static void main(String[] args) {
@@ -18,6 +15,9 @@ public class World {
         System.out.println(MapDirection.NORTH.next());
         System.out.println(MapDirection.NORTH.previous());
         System.out.println(MapDirection.NORTH.toUnitVector());
+
+        Animal hatsuneMiku = new Animal();
+        System.out.println(hatsuneMiku);
     }
 
     private static void run(MoveDirection[] instructions) {
