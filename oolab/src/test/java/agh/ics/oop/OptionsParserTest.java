@@ -4,13 +4,17 @@ import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.OptionsParser;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class OptionsParserTest {
     @Test
     void parseOptionsTest() {
         String[] input = {"f", "b", "b", "", "rl", "r", ">:3c", "llllll", "l", "f", "b"};
-        MoveDirection[] output = {
+        List<MoveDirection> output = Arrays.asList(
                 MoveDirection.FORWARD,
                 MoveDirection.BACKWARD,
                 MoveDirection.BACKWARD,
@@ -18,9 +22,9 @@ public class OptionsParserTest {
                 MoveDirection.LEFT,
                 MoveDirection.FORWARD,
                 MoveDirection.BACKWARD
-        };
+        );
 
-        assertArrayEquals(output, OptionsParser.parseOptions(input));
-        assertArrayEquals(new MoveDirection[0], OptionsParser.parseOptions(new String[0]));
+        assertEquals(output, OptionsParser.parseOptions(input));
+        assertEquals(new ArrayList<>(), OptionsParser.parseOptions(new String[0]));
     }
 }

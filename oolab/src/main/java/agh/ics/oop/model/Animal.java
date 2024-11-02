@@ -4,6 +4,9 @@ public class Animal {
     private MapDirection direction = MapDirection.NORTH;
     private Vector2d location;
 
+    public static final Vector2d UPPER_RIGHT_WORLD_BOUND = new Vector2d(4, 4);
+    public static final Vector2d LOWER_LEFT_WORLD_BOUND  = new Vector2d(0, 0);
+
     public Animal() {
         this.location = new Vector2d(2, 2);
     }
@@ -22,7 +25,7 @@ public class Animal {
     }
 
     private void clampToBounds() {
-        this.location = this.location.upperRight(new Vector2d(0, 0)).lowerLeft(new Vector2d(4, 4));
+        this.location = this.location.upperRight(LOWER_LEFT_WORLD_BOUND).lowerLeft(UPPER_RIGHT_WORLD_BOUND);
     }
 
     public void move(MoveDirection direction) {
@@ -35,5 +38,9 @@ public class Animal {
         if (direction == MoveDirection.FORWARD || direction == MoveDirection.BACKWARD) {
             this.clampToBounds();
         }
+    }
+
+    public MapDirection getDirection() {
+        return direction;
     }
 }
