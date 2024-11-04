@@ -1,9 +1,8 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.MapDirection;
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.OptionsParser;
-import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.*;
+
+import java.util.List;
 
 public class World {
     public static void main(String[] args) {
@@ -18,9 +17,17 @@ public class World {
         System.out.println(MapDirection.NORTH.next());
         System.out.println(MapDirection.NORTH.previous());
         System.out.println(MapDirection.NORTH.toUnitVector());
+
+        Animal hatsuneMiku = new Animal();
+        System.out.println(hatsuneMiku);
+
+        List<MoveDirection> directions = OptionsParser.parseOptions(args);
+        List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
+        Simulation simulation = new Simulation(positions, directions);
+        simulation.run();
     }
 
-    private static void run(MoveDirection[] instructions) {
+    private static void run(List<MoveDirection> instructions) {
         System.out.println("Start");
         for (MoveDirection instruction: instructions) {
             switch (instruction) {
