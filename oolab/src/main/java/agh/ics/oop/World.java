@@ -23,7 +23,7 @@ public class World {
 
         List<MoveDirection> directions = OptionsParser.parseOptions(args);
         List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
-        Simulation simulation = new Simulation(positions, directions);
+        Simulation simulation = new Simulation(positions, directions, new RectangularMap(4, 4));
         simulation.run();
     }
 

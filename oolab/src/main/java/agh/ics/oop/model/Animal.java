@@ -17,18 +17,19 @@ public class Animal {
 
     @Override
     public String toString() {
-        return String.format("(%s, %s)", direction, location);
+        return switch (this.direction) {
+            case NORTH -> "^";
+            case EAST -> ">";
+            case WEST -> "<";
+            case SOUTH -> "v";
+        };
     }
 
     public boolean isAt(Vector2d position) {
         return position.equals(location);
     }
 
-    private void clampToBounds() {
-        this.location = this.location.upperRight(LOWER_LEFT_WORLD_BOUND).lowerLeft(UPPER_RIGHT_WORLD_BOUND);
-    }
-
-    public void move(MoveDirection direction, MoveValidator validator) {
+    public Vector2d move(MoveDirection direction, MoveValidator validator) {
         Vector2d toMove = null;
         switch (direction) {
             case FORWARD  -> toMove = this.direction.toUnitVector();
@@ -39,6 +40,7 @@ public class Animal {
         if (toMove != null && validator.canMoveTo(location.add(toMove))) {
             location = location.add(toMove);
         }
+        return location;
     }
 
     public MapDirection getDirection() {

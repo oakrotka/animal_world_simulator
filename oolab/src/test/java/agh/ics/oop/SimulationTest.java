@@ -1,9 +1,6 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.MapDirection;
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.OptionsParser;
-import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -19,7 +16,7 @@ public class SimulationTest {
         String[] input = {"f", "b", "r", "l", "f", "f", "r", "r", "f", "f", "f", "f", "f", "f", "f", "f"};
         List<Vector2d> startingPositions = List.of(new Vector2d(2,2), new Vector2d(3,4));
 
-        Simulation simulation = new Simulation(startingPositions, OptionsParser.parseOptions(input));
+        Simulation simulation = new Simulation(startingPositions, OptionsParser.parseOptions(input), new RectangularMap(4, 4));
         simulation.run();
 
         // Checking if directions are correct
@@ -27,8 +24,8 @@ public class SimulationTest {
         assertEquals(MapDirection.NORTH, simulation.getAnimals().get(1).getDirection());
 
         // Checking if locations are correct
-        assertTrue(simulation.getAnimals().get(0).isAt(new Vector2d(3, 0)));
-        assertTrue(simulation.getAnimals().get(1).isAt(new Vector2d(2, 4)));
+        assertTrue(simulation.getAnimals().get(0).isAt(new Vector2d(2, 0)));
+        assertTrue(simulation.getAnimals().get(1).isAt(new Vector2d(3, 4)));
 
         // If both directions and locations of the animals are correct,
         // this also means that the input strings were handled correctly
@@ -42,7 +39,7 @@ public class SimulationTest {
         String[] input = {};
         List<Vector2d> startingPositions = List.of(new Vector2d(2,2), new Vector2d(3,4));
 
-        Simulation simulation = new Simulation(startingPositions, OptionsParser.parseOptions(input));
+        Simulation simulation = new Simulation(startingPositions, OptionsParser.parseOptions(input), new RectangularMap(4, 4));
         simulation.run();
 
         assertTrue(simulation.getAnimals().get(0).isAt(new Vector2d(2, 2)));
@@ -77,9 +74,9 @@ public class SimulationTest {
                 MoveDirection.FORWARD
         );
 
-        Simulation upperRightClipSimulation = new Simulation(upperRightAnimalLocation, upperRightClipInstructions);
+        Simulation upperRightClipSimulation = new Simulation(upperRightAnimalLocation, upperRightClipInstructions, new RectangularMap(4, 4));
         upperRightClipSimulation.run();
-        Simulation lowerLeftClipSimulation = new Simulation(lowerLeftAnimalLocation, lowerLeftClipInstructions);
+        Simulation lowerLeftClipSimulation = new Simulation(lowerLeftAnimalLocation, lowerLeftClipInstructions, new RectangularMap(4, 4));
         lowerLeftClipSimulation.run();
 
         // Check if the animals are still contained in bounds
