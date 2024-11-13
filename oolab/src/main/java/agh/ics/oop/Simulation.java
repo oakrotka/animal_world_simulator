@@ -31,10 +31,6 @@ public class Simulation {
         for (int i = 0; i < moves.size(); i++) {
             int animalIdx = i % animals.size();
             map.move(animals.get(animalIdx), moves.get(i));
-            // The script tells me to include the animal's direction in toString, so it's also printed here
-            // System.out.println("Zwierzę " + animalIdx + " : " + animals.get(animalIdx));
-            System.out.println(animalIdx);
-            System.out.println(moves.get(i));
             System.out.println(map);
         }
     }
