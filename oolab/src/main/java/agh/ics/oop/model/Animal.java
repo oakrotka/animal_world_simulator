@@ -1,6 +1,6 @@
 package agh.ics.oop.model;
 
-public class Animal {
+public class Animal implements WorldElement {
     private MapDirection direction = MapDirection.NORTH;
     private Vector2d location;
 
@@ -47,6 +47,7 @@ public class Animal {
         return direction;
     }
 
+    @Override
     public Vector2d getLocation() {
         return location;
     }
