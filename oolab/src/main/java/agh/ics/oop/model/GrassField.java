@@ -2,7 +2,9 @@ package agh.ics.oop.model;
 
 import agh.ics.oop.model.util.MapVisualizer;
 
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Random;
 
 import static java.lang.Math.sqrt;
@@ -22,6 +24,14 @@ public class GrassField implements WorldMap {
                 grassToPlant = new Grass(grassPosition);
             } while (grassMap.putIfAbsent(grassPosition, grassToPlant) != null);
         }
+    }
+
+    public Collection<Grass> getGrass() {
+        return grassMap.values();
+    }
+
+    public Collection<Animal> getAnimals() {
+        return animalMap.values();
     }
 
     @Override
@@ -47,7 +57,7 @@ public class GrassField implements WorldMap {
 
     @Override
     public boolean isOccupied(Vector2d position) {
-        return animalMap.containsKey(position);
+        return animalMap.containsKey(position) || grassMap.containsKey(position);
     }
 
     @Override
@@ -61,12 +71,24 @@ public class GrassField implements WorldMap {
 
     @Override
     public boolean canMoveTo(Vector2d position) {
-        return !isOccupied(position);
+        return !animalMap.containsKey(position);
     }
 
     @Override
     public String toString() {
         MapVisualizer vis = new MapVisualizer(this);
-        // TODO
+
+        Vector2d lowerLeft = grassMap.keySet().iterator().next();
+        Vector2d upperRight = grassMap.keySet().iterator().next();
+        for (Vector2d p: grassMap.keySet()) {
+            lowerLeft = lowerLeft.lowerLeft(p);
+            upperRight = upperRight.upperRight(p);
+        }
+        for (Vector2d p: animalMap.keySet()) {
+            lowerLeft = lowerLeft.lowerLeft(p);
+            upperRight = upperRight.upperRight(p);
+        }
+
+        return vis.draw(lowerLeft, upperRight);
     }
 }
