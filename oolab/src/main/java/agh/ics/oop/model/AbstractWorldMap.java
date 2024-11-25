@@ -1,12 +1,12 @@
 package agh.ics.oop.model;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
+import agh.ics.oop.model.util.MapVisualizer;
+
+import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected Map<Vector2d, Animal> animals = new HashMap<>();
+    protected Collection<MapChangeListener> listeners = new LinkedHashSet<>();
 
     public Collection<Animal> getAnimals() {
         return animals.values();
@@ -16,15 +16,41 @@ public abstract class AbstractWorldMap implements WorldMap {
         return new ArrayList<>(getAnimals());
     }
 
-    public boolean place(Animal animal) {
+    abstract public Boundary getCurrentBounds();
+
+    @Override
+    public String toString() {
+        MapVisualizer vis = new MapVisualizer(this);
+        Boundary boundary = getCurrentBounds();
+        return vis.draw(boundary.lowerLeft(), boundary.upperRight());
+    }
+
+    public void registerChangeObserver(MapChangeListener listener) {
+        listeners.add(listener);
+    }
+
+    public void deregisterChangeObserver(MapChangeListener listener) {
+        if (!listeners.contains(listener)) {
+            throw new NoSuchElementException("Attempting to deregister an observer that is not registered.");
+        }
+        listeners.remove(listener);
+    }
+
+    private void mapChanged(String msg) {
+        for (MapChangeListener listener: listeners) {
+            listener.mapChanged(this, msg);
+        }
+    }
+
+    public void place(Animal animal) throws IncorrectPositionException {
         Vector2d location = animal.getLocation();
 
         if (!canMoveTo(location)) {
-            return false;
+            throw new IncorrectPositionException(location);
         }
 
+        mapChanged("Animal placed at " + location);
         animals.put(location, animal);
-        return true;
     }
 
     public void move(Animal animal, MoveDirection direction) {
@@ -33,6 +59,7 @@ public abstract class AbstractWorldMap implements WorldMap {
         if (!newLocation.equals(previousLocation)) {
             animals.put(newLocation, animals.remove(previousLocation));
         }
+        mapChanged("An animal moved or turned and is now at " + newLocation);
     }
 
     public boolean canMoveTo(Vector2d position) {

@@ -3,6 +3,8 @@ package agh.ics.oop;
 import agh.ics.oop.model.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.NoSuchElementException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GrassFieldTest {
@@ -38,15 +40,16 @@ public class GrassFieldTest {
         assertEquals(10, area.getElements().size());
 
         Animal heniu = new Animal(grassPos);
-        area.place(heniu);
+        // In other tests, this is done implicitly through the `throws` clause in the test's signature
+        assertDoesNotThrow(() -> area.place(heniu));
         assertSame(heniu, area.objectAt(grassPos));
         assertTrue(area.isOccupied(grassPos));
         assertEquals(11, area.getElements().size());
 
         Animal albert = new Animal(new Vector2d(100, 100));
-        area.place(albert);
+        assertDoesNotThrow(() -> area.place(albert));
         assertSame(albert, area.objectAt(new Vector2d(100, 100)));
-        assertFalse(area.place(new Animal(new Vector2d(100, 100))));
+        assertThrows(IncorrectPositionException.class, () -> area.place(new Animal(new Vector2d(100, 100))));
         assertTrue(area.isOccupied(new Vector2d(100, 100)));
         assertEquals(12, area.getElements().size());
 
@@ -54,7 +57,7 @@ public class GrassFieldTest {
     }
 
     @Test
-    void moveTest() {
+    void moveTest() throws IncorrectPositionException {
         GrassField woods = new GrassField(10);
         Vector2d grassPos = woods.getGrass().iterator().next().getLocation();
         assertInstanceOf(Grass.class, woods.objectAt(grassPos));
@@ -96,5 +99,38 @@ public class GrassFieldTest {
 
         assertEquals(MapDirection.EAST, aprilia.getDirection());
         assertEquals(MapDirection.WEST, olimpia.getDirection());
+    }
+
+    @Test
+    void observerTest() throws IncorrectPositionException {
+        GrassField map = new GrassField(10);
+
+        ConsoleMapDisplay queriedTwice = new ConsoleMapDisplay();
+        ConsoleMapDisplay getsDeregistered = new ConsoleMapDisplay();
+        ConsoleMapDisplay getsAddedLater = new ConsoleMapDisplay();
+
+        map.registerChangeObserver(queriedTwice);
+        map.registerChangeObserver(getsDeregistered);
+
+        Animal basia = new Animal(new Vector2d(2, 2));
+        map.place(basia);
+
+        map.deregisterChangeObserver(getsDeregistered);
+        map.registerChangeObserver(getsAddedLater);
+
+        map.move(basia, MoveDirection.FORWARD);
+
+        assertEquals(2, queriedTwice.queryTimesObserved());
+        assertEquals(1, getsDeregistered.queryTimesObserved());
+        assertEquals(1, getsAddedLater.queryTimesObserved());
+        assertThrows(NoSuchElementException.class, () -> map.deregisterChangeObserver(new ConsoleMapDisplay()));
+    }
+
+    @Test
+    void boundaryTest() throws IncorrectPositionException {
+        GrassField field = new GrassField(10);
+        field.place(new Animal(new Vector2d(-1, -1)));
+        field.place(new Animal(new Vector2d(12, 12)));
+        assertEquals(new Boundary(new Vector2d(-1, -1), new Vector2d(12, 12)), field.getCurrentBounds());
     }
 }

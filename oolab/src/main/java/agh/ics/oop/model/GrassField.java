@@ -17,6 +17,24 @@ public class GrassField extends AbstractWorldMap {
         }
     }
 
+    @Override
+    public Boundary getCurrentBounds() {
+        Vector2d lowerLeft = grasses.keySet().iterator().next();
+        Vector2d upperRight = grasses.keySet().iterator().next();
+
+        for (Vector2d p: grasses.keySet()) {
+            lowerLeft = lowerLeft.lowerLeft(p);
+            upperRight = upperRight.upperRight(p);
+        }
+
+        for (Vector2d p: animals.keySet()) {
+            lowerLeft = lowerLeft.lowerLeft(p);
+            upperRight = upperRight.upperRight(p);
+        }
+
+        return new Boundary(lowerLeft, upperRight);
+    }
+
     public Collection<Grass> getGrass() {
         return grasses.values();
     }
@@ -40,23 +58,5 @@ public class GrassField extends AbstractWorldMap {
             located = grasses.get(position);
         }
         return located;
-    }
-
-    @Override
-    public String toString() {
-        MapVisualizer vis = new MapVisualizer(this);
-
-        Vector2d lowerLeft = grasses.keySet().iterator().next();
-        Vector2d upperRight = grasses.keySet().iterator().next();
-        for (Vector2d p: grasses.keySet()) {
-            lowerLeft = lowerLeft.lowerLeft(p);
-            upperRight = upperRight.upperRight(p);
-        }
-        for (Vector2d p: animals.keySet()) {
-            lowerLeft = lowerLeft.lowerLeft(p);
-            upperRight = upperRight.upperRight(p);
-        }
-
-        return vis.draw(lowerLeft, upperRight);
     }
 }

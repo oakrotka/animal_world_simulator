@@ -12,15 +12,16 @@ public class RectangularMap extends AbstractWorldMap {
     }
 
     @Override
-    public boolean canMoveTo(Vector2d position) {
-        int x = position.getX();
-        int y = position.getY();
-        return super.canMoveTo(position) && 0 <= x && x <= width && 0 <= y && y <= height;
+    public Boundary getCurrentBounds() {
+        return new Boundary(new Vector2d(0, 0), new Vector2d(width, height));
     }
 
     @Override
-    public String toString() {
-        MapVisualizer visualizer = new MapVisualizer(this);
-        return visualizer.draw(new Vector2d(0, 0), new Vector2d(width, height));
+    public boolean canMoveTo(Vector2d position) {
+        int x = position.getX();
+        int y = position.getY();
+        return super.canMoveTo(position)
+                && position.precedes(new Vector2d(width, height))
+                && position.follows(new Vector2d(0, 0));
     }
 }

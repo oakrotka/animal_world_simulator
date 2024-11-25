@@ -6,7 +6,12 @@ import java.util.List;
 
 public class World {
     public static void main(String[] args) {
-        World.run(OptionsParser.parseOptions(args));
+        try {
+            World.run(OptionsParser.parseOptions(args));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Exception when running World: " + e);
+            return;
+        }
 
         Vector2d position1 = new Vector2d(1,2);
         System.out.println(position1);
@@ -21,13 +26,23 @@ public class World {
         Animal hatsuneMiku = new Animal();
         System.out.println(hatsuneMiku);
 
-        List<MoveDirection> directions = OptionsParser.parseOptions(args);
+        List<MoveDirection> directions;
+        try {
+            directions = OptionsParser.parseOptions(args);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Exception when parsing directions: " + e);
+            return;
+        }
         List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
 
-        Simulation simulation = new Simulation(positions, directions, new RectangularMap(4, 4));
+        RectangularMap map = new RectangularMap(4, 4);
+        map.registerChangeObserver(new ConsoleMapDisplay());
+        Simulation simulation = new Simulation(positions, directions, map);
         simulation.run();
 
-        Simulation grassSimulation = new Simulation(positions, directions, new GrassField(10));
+        GrassField field = new GrassField(10);
+        field.registerChangeObserver(new ConsoleMapDisplay());
+        Simulation grassSimulation = new Simulation(positions, directions, field);
         grassSimulation.run();
     }
 

@@ -3,12 +3,15 @@ package agh.ics.oop;
 import agh.ics.oop.model.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.NoSuchElementException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RectangularMapTest {
     @Test
     void boundsTest() {
         RectangularMap map = new RectangularMap(3, 3);
+        assertEquals(new Boundary(new Vector2d(0, 0), new Vector2d(3, 3)), map.getCurrentBounds());
         Animal msciwoj = new Animal(new Vector2d(2, 2));
 
         for (int i = 0; i < 2; i++) {
@@ -38,15 +41,15 @@ public class RectangularMapTest {
         Animal placek = new Animal();
         RectangularMap map = new RectangularMap(5, 5);
 
-        assertTrue(map.place(jacek));
-        assertFalse(map.place(placek));
+        assertDoesNotThrow(() -> map.place(jacek));
+        assertThrows(IncorrectPositionException.class, () -> map.place(placek));
 
         assertSame(map.objectAt(new Vector2d(2, 2)), jacek);
         assertSame(null, map.objectAt(new Vector2d(0, 0)));
     }
 
     @Test
-    void moveTest() {
+    void moveTest() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(4, 4);
         Animal olimpia = new Animal(new Vector2d(4, 3));
         Animal aprilia = new Animal(new Vector2d(2, 4));
@@ -84,7 +87,7 @@ public class RectangularMapTest {
 
     @Test
     // Tests the isOccupied method
-    void toiletTest() {
+    void toiletTest() throws IncorrectPositionException {
         RectangularMap stalls = new RectangularMap(1, 0);
         Animal grzegorz = new Animal(new Vector2d(1, 0));
         stalls.place(grzegorz);
@@ -94,7 +97,7 @@ public class RectangularMapTest {
     }
 
     @Test
-    void toStringTest() {
+    void toStringTest() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(3, 3);
         for (int i = 0; i < 4; i++) {
             Animal horacy = new Animal(new Vector2d(i, i));
@@ -115,5 +118,30 @@ public class RectangularMapTest {
                 """;
 
         assertEquals(expectedOutput, map.toString());
+    }
+
+    @Test
+    void observerTest() throws IncorrectPositionException {
+        RectangularMap map = new RectangularMap(10, 10);
+
+        ConsoleMapDisplay queriedTwice = new ConsoleMapDisplay();
+        ConsoleMapDisplay getsDeregistered = new ConsoleMapDisplay();
+        ConsoleMapDisplay getsAddedLater = new ConsoleMapDisplay();
+
+        map.registerChangeObserver(queriedTwice);
+        map.registerChangeObserver(getsDeregistered);
+
+        Animal basia = new Animal(new Vector2d(2, 2));
+        map.place(basia);
+
+        map.deregisterChangeObserver(getsDeregistered);
+        map.registerChangeObserver(getsAddedLater);
+
+        map.move(basia, MoveDirection.FORWARD);
+
+        assertEquals(2, queriedTwice.queryTimesObserved());
+        assertEquals(1, getsDeregistered.queryTimesObserved());
+        assertEquals(1, getsAddedLater.queryTimesObserved());
+        assertThrows(NoSuchElementException.class, () -> map.deregisterChangeObserver(new ConsoleMapDisplay()));
     }
 }
