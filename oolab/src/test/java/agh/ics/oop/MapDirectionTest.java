@@ -1,9 +1,7 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.MapDirection;
+import agh.ics.oop.model.data.MapDirection;
 import org.junit.jupiter.api.Test;
-
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

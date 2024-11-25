@@ -1,6 +1,10 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.*;
+import agh.ics.oop.model.data.IncorrectPositionException;
+import agh.ics.oop.model.data.MoveDirection;
+import agh.ics.oop.model.data.Vector2d;
+import agh.ics.oop.model.entity.Animal;
+import agh.ics.oop.model.map.WorldMap;
 
 import java.util.ArrayList;
 import java.util.List;

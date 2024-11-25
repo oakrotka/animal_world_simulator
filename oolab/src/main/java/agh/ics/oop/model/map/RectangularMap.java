@@ -1,6 +1,7 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.map;
 
-import agh.ics.oop.model.util.MapVisualizer;
+import agh.ics.oop.model.data.Boundary;
+import agh.ics.oop.model.data.Vector2d;
 
 public class RectangularMap extends AbstractWorldMap {
     private final int width;

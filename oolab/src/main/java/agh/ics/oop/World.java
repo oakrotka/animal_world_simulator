@@ -1,6 +1,13 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.*;
+import agh.ics.oop.model.data.MapDirection;
+import agh.ics.oop.model.data.MoveDirection;
+import agh.ics.oop.model.data.Vector2d;
+import agh.ics.oop.model.entity.Animal;
+import agh.ics.oop.model.map.GrassField;
+import agh.ics.oop.model.map.RectangularMap;
+import agh.ics.oop.model.util.ConsoleMapDisplay;
+import agh.ics.oop.model.util.OptionsParser;
 
 import java.util.List;
 

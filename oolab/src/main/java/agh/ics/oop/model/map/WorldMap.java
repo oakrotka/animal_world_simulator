@@ -1,7 +1,12 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.map;
 
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.data.Boundary;
+import agh.ics.oop.model.data.IncorrectPositionException;
+import agh.ics.oop.model.data.MoveDirection;
+import agh.ics.oop.model.data.Vector2d;
+import agh.ics.oop.model.entity.Animal;
+import agh.ics.oop.model.entity.WorldElement;
+import agh.ics.oop.model.util.MoveValidator;
 
 import java.util.Collection;
 

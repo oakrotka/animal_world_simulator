@@ -1,6 +1,6 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.data.Vector2d;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
