@@ -8,16 +8,13 @@ public class OptionsParser {
     public static List<MoveDirection> parseOptions(String[] options) {
         List<MoveDirection> parsedOptions = new ArrayList<>();
         for (String option: options) {
-            MoveDirection res = switch (option) {
-                case "f" -> MoveDirection.FORWARD;
-                case "b" -> MoveDirection.BACKWARD;
-                case "r" -> MoveDirection.RIGHT;
-                case "l" -> MoveDirection.LEFT;
-                default -> null;
-            };
-            if (res != null) {
-                parsedOptions.add(res);
-            }
+            parsedOptions.add(switch (option) {
+                case "f", "forward"  -> MoveDirection.FORWARD;
+                case "b", "backward" -> MoveDirection.BACKWARD;
+                case "r", "right"    -> MoveDirection.RIGHT;
+                case "l", "left"     -> MoveDirection.LEFT;
+                default -> throw new IllegalArgumentException(option + " is not legal move specification");
+            });
         }
         return parsedOptions;
     }

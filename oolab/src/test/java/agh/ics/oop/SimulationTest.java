@@ -12,11 +12,14 @@ public class SimulationTest {
     @Test
     // Tests whether the animals have the correct directions and locations after a simulation,
     // as well as whether the input strings are handled correctly
-    void runTest() {
+    void runTest() throws IncorrectPositionException {
         String[] input = {"f", "b", "r", "l", "f", "f", "r", "r", "f", "f", "f", "f", "f", "f", "f", "f"};
         List<Vector2d> startingPositions = List.of(new Vector2d(2,2), new Vector2d(3,4));
 
-        Simulation simulation = new Simulation(startingPositions, OptionsParser.parseOptions(input), new RectangularMap(4, 4));
+        Simulation simulation = new Simulation(
+                startingPositions,
+                OptionsParser.parseOptions(input),
+                new RectangularMap(4, 4));
         simulation.run();
 
         // Checking if directions are correct
@@ -86,5 +89,12 @@ public class SimulationTest {
         // Check if the animals have the correct directions, just in case this test was set up incorrectly
         assertEquals(MapDirection.EAST, upperRightClipSimulation.getAnimals().getFirst().getDirection());
         assertEquals(MapDirection.SOUTH, lowerLeftClipSimulation.getAnimals().getFirst().getDirection());
+    }
+
+    @Test
+    void wrongPositionsTest() {
+        List<Vector2d> positions = List.of(new Vector2d(2, 2), new Vector2d(100, 100), new Vector2d(2, 2));
+        Simulation sim = new Simulation(positions, List.of(), new RectangularMap(10, 10));
+        assertEquals(1, sim.getAnimals().size());
     }
 }

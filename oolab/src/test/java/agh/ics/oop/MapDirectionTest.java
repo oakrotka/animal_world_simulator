@@ -3,6 +3,8 @@ package agh.ics.oop;
 import agh.ics.oop.model.MapDirection;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MapDirectionTest {
@@ -20,5 +22,13 @@ public class MapDirectionTest {
         assertEquals(MapDirection.NORTH, MapDirection.EAST.previous());
         assertEquals(MapDirection.EAST,  MapDirection.SOUTH.previous());
         assertEquals(MapDirection.SOUTH, MapDirection.WEST.previous());
+    }
+
+    @Test
+    void toStringTest() {
+        assertEquals("Północ",   MapDirection.NORTH.toString());
+        assertEquals("Południe", MapDirection.SOUTH.toString());
+        assertEquals("Wschód",   MapDirection.EAST.toString());
+        assertEquals("Zachód",   MapDirection.WEST.toString());
     }
 }

@@ -1,9 +1,6 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.Animal;
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.Vector2d;
-import agh.ics.oop.model.WorldMap;
+import agh.ics.oop.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +17,13 @@ public class Simulation {
         this.map = map;
         animals = new ArrayList<>();
         for (Vector2d pos: startingPositions) {
-            Animal herbert = new Animal(pos);
-            animals.add(herbert);
-            map.place(herbert);
+            try {
+                Animal herbert = new Animal(pos);
+                map.place(herbert);
+                animals.add(herbert);
+            } catch (IncorrectPositionException e) {
+                System.out.println("Position " + pos + " ignored. Reason: " + e);
+            }
         }
         this.moves = new ArrayList<>(moves);
     }
@@ -31,7 +32,6 @@ public class Simulation {
         for (int i = 0; i < moves.size(); i++) {
             int animalIdx = i % animals.size();
             map.move(animals.get(animalIdx), moves.get(i));
-            System.out.println(map);
         }
     }
 
