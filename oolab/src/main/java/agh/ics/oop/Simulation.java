@@ -9,7 +9,7 @@ import agh.ics.oop.model.map.WorldMap;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Simulation {
+public class Simulation implements Runnable {
     // An ArrayList seems to be the best option here, as iterating over an array is faster
     // and since java (to my knowledge) sadly doesn't give you any nice ways of iterating over a List 
     // other than indexing it, O(1) indexing time is ideal
@@ -32,6 +32,7 @@ public class Simulation {
         this.moves = new ArrayList<>(moves);
     }
 
+    @Override
     public void run() {
         for (int i = 0; i < moves.size(); i++) {
             int animalIdx = i % animals.size();

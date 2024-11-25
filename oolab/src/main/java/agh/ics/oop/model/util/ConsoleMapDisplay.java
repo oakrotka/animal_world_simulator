@@ -7,11 +7,11 @@ public class ConsoleMapDisplay implements MapChangeListener {
 
     @Override
     public void mapChanged(WorldMap worldMap, String message) {
-        System.out.println("New map change:");
+        System.out.println("New change to map " + worldMap.getId() + ":");
         System.out.println(message);
         System.out.println(worldMap);
         timesObserved += 1;
-        System.out.println("There have been " + timesObserved + " registered updates to the map so far.");
+        System.out.println("There have been " + timesObserved + " registered updates to the map so far.\n");
     }
 
     public int queryTimesObserved() {

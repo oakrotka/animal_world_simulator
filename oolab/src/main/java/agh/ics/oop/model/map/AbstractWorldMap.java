@@ -12,6 +12,7 @@ import agh.ics.oop.model.util.MapVisualizer;
 import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap {
+    protected final UUID id = UUID.randomUUID();
     protected Map<Vector2d, Animal> animals = new HashMap<>();
     protected Collection<MapChangeListener> listeners = new LinkedHashSet<>();
 
@@ -24,6 +25,11 @@ public abstract class AbstractWorldMap implements WorldMap {
     }
 
     abstract public Boundary getCurrentBounds();
+
+    @Override
+    public UUID getId() {
+        return id;
+    }
 
     @Override
     public String toString() {

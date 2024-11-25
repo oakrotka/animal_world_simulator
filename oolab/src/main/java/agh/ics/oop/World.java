@@ -6,10 +6,14 @@ import agh.ics.oop.model.data.Vector2d;
 import agh.ics.oop.model.entity.Animal;
 import agh.ics.oop.model.map.GrassField;
 import agh.ics.oop.model.map.RectangularMap;
+import agh.ics.oop.model.map.WorldMap;
 import agh.ics.oop.model.util.ConsoleMapDisplay;
 import agh.ics.oop.model.util.OptionsParser;
+import agh.ics.oop.model.util.RandomPositionGenerator;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class World {
     public static void main(String[] args) {
@@ -45,12 +49,26 @@ public class World {
         RectangularMap map = new RectangularMap(4, 4);
         map.registerChangeObserver(new ConsoleMapDisplay());
         Simulation simulation = new Simulation(positions, directions, map);
-        simulation.run();
+//        simulation.run();
 
         GrassField field = new GrassField(10);
         field.registerChangeObserver(new ConsoleMapDisplay());
         Simulation grassSimulation = new Simulation(positions, directions, field);
-        grassSimulation.run();
+//        grassSimulation.run();
+
+        SimulationEngine engine = new SimulationEngine(List.of(simulation, grassSimulation));
+        engine.runAsync();
+        engine.awaitSimulationsEnd();
+
+        Random rng = new Random();
+        int knownWorlds = 2000;
+        List<Simulation> multiverse = new ArrayList<>(knownWorlds);
+        for (int i = 0; i < knownWorlds; i++) {
+            WorldMap map = (rng.nextBoolean()) ? new RectangularMap(10, 10) : new GrassField(10);
+            // TODO
+        }
+
+        System.out.println("System zakończył działanie.");
     }
 
     private static void run(List<MoveDirection> instructions) {
