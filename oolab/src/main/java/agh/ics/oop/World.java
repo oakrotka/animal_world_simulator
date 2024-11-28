@@ -4,6 +4,7 @@ import agh.ics.oop.model.data.MapDirection;
 import agh.ics.oop.model.data.MoveDirection;
 import agh.ics.oop.model.data.Vector2d;
 import agh.ics.oop.model.entity.Animal;
+import agh.ics.oop.model.map.AbstractWorldMap;
 import agh.ics.oop.model.map.GrassField;
 import agh.ics.oop.model.map.RectangularMap;
 import agh.ics.oop.model.map.WorldMap;
@@ -56,17 +57,36 @@ public class World {
         Simulation grassSimulation = new Simulation(positions, directions, field);
 //        grassSimulation.run();
 
-        SimulationEngine engine = new SimulationEngine(List.of(simulation, grassSimulation));
-        engine.runAsync();
-        engine.awaitSimulationsEnd();
+//        SimulationEngine engine = new SimulationEngine(List.of(simulation, grassSimulation));
+//        engine.runAsync();
+//        engine.awaitSimulationsEnd();
 
         Random rng = new Random();
-        int knownWorlds = 2000;
+        int knownWorlds = 1000;
         List<Simulation> multiverse = new ArrayList<>(knownWorlds);
         for (int i = 0; i < knownWorlds; i++) {
-            WorldMap map = (rng.nextBoolean()) ? new RectangularMap(10, 10) : new GrassField(10);
-            // TODO
+            AbstractWorldMap universeMap = (rng.nextBoolean()) ? new RectangularMap(10, 10) : new GrassField(10);
+            universeMap.registerChangeObserver(new ConsoleMapDisplay());
+
+            List<Vector2d> universePositions = new ArrayList<>();
+            new RandomPositionGenerator(10, 10, 1 + rng.nextInt(10)).forEach(universePositions::add);
+
+            List<MoveDirection> universeDirections = new ArrayList<>(10);
+            for (int j = 0; j < 10; j++) {
+                universeDirections.add(
+                        switch (rng.nextInt(4)) {
+                            case 0 -> MoveDirection.FORWARD;
+                            case 1 -> MoveDirection.LEFT;
+                            case 2 -> MoveDirection.BACKWARD;
+                            default -> MoveDirection.RIGHT;
+                        }
+                );
+            }
+            multiverse.add(new Simulation(universePositions, universeDirections, universeMap));
         }
+        SimulationEngine multiverseEngine = new SimulationEngine(multiverse);
+        multiverseEngine.runAsyncInThreadPool();
+        multiverseEngine.awaitSimulationsEnd();
 
         System.out.println("System zakończył działanie.");
     }
