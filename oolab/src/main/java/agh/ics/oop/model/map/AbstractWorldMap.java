@@ -1,10 +1,18 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.map;
 
+import agh.ics.oop.model.data.Boundary;
+import agh.ics.oop.model.data.IncorrectPositionException;
+import agh.ics.oop.model.data.MoveDirection;
+import agh.ics.oop.model.data.Vector2d;
+import agh.ics.oop.model.entity.Animal;
+import agh.ics.oop.model.entity.WorldElement;
+import agh.ics.oop.model.util.MapChangeListener;
 import agh.ics.oop.model.util.MapVisualizer;
 
 import java.util.*;
 
 public abstract class AbstractWorldMap implements WorldMap {
+    protected final UUID id = UUID.randomUUID();
     protected Map<Vector2d, Animal> animals = new HashMap<>();
     protected Collection<MapChangeListener> listeners = new LinkedHashSet<>();
 
@@ -17,6 +25,11 @@ public abstract class AbstractWorldMap implements WorldMap {
     }
 
     abstract public Boundary getCurrentBounds();
+
+    @Override
+    public UUID getId() {
+        return id;
+    }
 
     @Override
     public String toString() {

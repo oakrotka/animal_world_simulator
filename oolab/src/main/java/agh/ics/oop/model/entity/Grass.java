@@ -1,4 +1,6 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.entity;
+
+import agh.ics.oop.model.data.Vector2d;
 
 public class Grass implements WorldElement {
     Vector2d location;

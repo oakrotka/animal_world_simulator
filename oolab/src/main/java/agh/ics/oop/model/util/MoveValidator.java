@@ -1,6 +1,6 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.util;
 
-import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.data.Vector2d;
 
 public interface MoveValidator {
 

@@ -1,6 +1,10 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.map;
 
-import agh.ics.oop.model.util.MapVisualizer;
+import agh.ics.oop.model.data.Boundary;
+import agh.ics.oop.model.data.Vector2d;
+import agh.ics.oop.model.entity.Grass;
+import agh.ics.oop.model.entity.WorldElement;
+import agh.ics.oop.model.util.RandomPositionGenerator;
 
 import java.util.Collection;
 import java.util.HashMap;

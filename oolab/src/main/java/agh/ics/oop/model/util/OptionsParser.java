@@ -1,7 +1,8 @@
-package agh.ics.oop.model;
+package agh.ics.oop.model.util;
+
+import agh.ics.oop.model.data.MoveDirection;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class OptionsParser {

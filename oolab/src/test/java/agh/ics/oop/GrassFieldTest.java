@@ -1,6 +1,10 @@
 package agh.ics.oop;
 
-import agh.ics.oop.model.*;
+import agh.ics.oop.model.data.*;
+import agh.ics.oop.model.entity.Animal;
+import agh.ics.oop.model.entity.Grass;
+import agh.ics.oop.model.map.GrassField;
+import agh.ics.oop.model.util.ConsoleMapDisplay;
 import org.junit.jupiter.api.Test;
 
 import java.util.NoSuchElementException;
