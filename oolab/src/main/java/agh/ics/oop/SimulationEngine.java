@@ -54,4 +54,19 @@ public class SimulationEngine {
             System.out.println(e.getMessage());
         }
     }
+
+    public void closeSimulationNow() {
+        for (Thread thread : threads) {
+            thread.interrupt();
+        }
+        try {
+            pool.shutdown();
+            if (!pool.awaitTermination(1, TimeUnit.SECONDS)) {
+                pool.shutdownNow();
+                System.out.println("Warning: Some threads have not finished before being killed off");
+            }
+        } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
