@@ -37,6 +37,12 @@ public class Simulation implements Runnable {
         for (int i = 0; i < moves.size(); i++) {
             int animalIdx = i % animals.size();
             map.move(animals.get(animalIdx), moves.get(i));
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e.getMessage());
+                return;
+            }
         }
     }
 

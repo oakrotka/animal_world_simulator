@@ -47,7 +47,7 @@ public class World {
         }
         List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
 
-        RectangularMap map = new RectangularMap(4, 4);
+        RectangularMap map = new RectangularMap(5, 5);
         map.registerChangeObserver(new ConsoleMapDisplay());
         Simulation simulation = new Simulation(positions, directions, map);
 //        simulation.run();

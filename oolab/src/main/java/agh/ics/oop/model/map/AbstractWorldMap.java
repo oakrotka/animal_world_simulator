@@ -72,7 +72,7 @@ public abstract class AbstractWorldMap implements WorldMap {
         if (!newLocation.equals(previousLocation)) {
             animals.put(newLocation, animals.remove(previousLocation));
         }
-        mapChanged("An animal moved or turned and is now at " + newLocation);
+        mapChanged("An animal has moved or turned and is now at " + newLocation);
     }
 
     public boolean canMoveTo(Vector2d position) {
